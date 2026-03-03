@@ -103,6 +103,9 @@ fun CalculatorScreen() {
                                     "Ошибка"
                                 }
                             }
+                            "int" -> {
+                                ((second - first) * 2).toString()
+                            }
                             else -> display
                         }
 
@@ -333,6 +336,23 @@ fun CalculatorKeyboard(
                     fontWeight = FontWeight.Bold
                 )
             }
+
+            Button(
+                onClick = { onOperationClick("int") },
+                modifier= Modifier
+                    .weight(2f)
+                    .fillMaxSize(),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary
+                )
+            ) {
+                Text(
+                    text = "∫ₐᵇ 2dx",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }
@@ -356,12 +376,4 @@ fun CreateDigitButton(digit: String, onClick: (String) -> Unit) {
     }
 }
 
-@Preview
-@Composable
-fun Test() {
-    CreateDigitButton(
-        "9",
-        onClick = TODO(),
-    )
-}
 
